@@ -9,8 +9,19 @@ function(set_swig_properties NAME)
     endif(DISABLE_SWIG_WARNINGS)
 endfunction()
 
+file(GLOB_RECURSE PIVY_COIN_PUBLIC_HEADERS CONFIGURE_DEPENDS
+    "${Coin_INCLUDE_DIR}/Inventor/*.h")
+set(PIVY_COIN_SWIG_DEPENDS
+    "${PROJECT_SOURCE_DIR}/interfaces/coin_header_includes.h"
+    ${PIVY_COIN_PUBLIC_HEADERS})
+if (Coin_GENERATED_INCLUDE_DIR)
+    file(GLOB_RECURSE PIVY_COIN_GENERATED_HEADERS CONFIGURE_DEPENDS
+        "${Coin_GENERATED_INCLUDE_DIR}/Inventor/*.h")
+    list(APPEND PIVY_COIN_SWIG_DEPENDS ${PIVY_COIN_GENERATED_HEADERS})
+endif()
 
 set_swig_properties(coin.i)
+set_property(SOURCE coin.i APPEND PROPERTY DEPENDS "${PIVY_COIN_SWIG_DEPENDS}")
 
 # remember: the order of the includes is important!
 # swig needs the generated headers first (these headers are replacing the origin Inventor headers)
@@ -51,6 +62,7 @@ set_target_properties(coin PROPERTIES BUILD_RPATH "$ORIGIN" INSTALL_RPATH "$ORIG
 if (SoQt_FOUND)
 
     set_swig_properties(soqt.i)
+    set_property(SOURCE soqt.i APPEND PROPERTY DEPENDS "${PIVY_COIN_SWIG_DEPENDS}")
 
     # remember: the order of the includes is important!
     # swig needs the generated headers first (these headers are replacing the origin Inventor headers)

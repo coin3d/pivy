@@ -20,6 +20,13 @@ if (Coin_GENERATED_INCLUDE_DIR)
     list(APPEND PIVY_COIN_SWIG_DEPENDS ${PIVY_COIN_GENERATED_HEADERS})
 endif()
 
+# Track the %included .i typemaps so editing one re-runs SWIG.
+file(GLOB_RECURSE PIVY_SWIG_INTERFACE_FILES CONFIGURE_DEPENDS
+    "${PROJECT_SOURCE_DIR}/interfaces/*.i"
+    "${PROJECT_SOURCE_DIR}/Inventor/*.i"
+    "${PROJECT_SOURCE_DIR}/VolumeViz/*.i")
+list(APPEND PIVY_COIN_SWIG_DEPENDS ${PIVY_SWIG_INTERFACE_FILES})
+
 set_swig_properties(coin.i)
 set_property(SOURCE coin.i APPEND PROPERTY DEPENDS "${PIVY_COIN_SWIG_DEPENDS}")
 

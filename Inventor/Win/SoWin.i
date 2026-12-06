@@ -8,7 +8,7 @@
      * by sys.argv[0] == ''. otherwise proceed as usual.
      */
 #ifdef PY_2
-    if (!strcmp(PyString_AsString(result), "")){
+    if (!strcmp(PyUnicode_AsUTF8(result), "")){
 #else
     if (!strcmp(PyBytes_AsString(result), "")){
 #endif

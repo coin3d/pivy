@@ -18,7 +18,7 @@
     Py_ssize_t len = size[0] * size[1] * size[2] * nc;
     unsigned char * image;
 #ifdef PY_2
-    PyString_AsStringAndSize(pixels, (char **)&image, &len);
+    PyUnicode_AsUTF8AndSize(pixels, (char **)&image, &len);
 #else    
     PyObject *  b_pixels = pixels;
     if  (PyUnicode_Check(pixels)){

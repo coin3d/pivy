@@ -8,16 +8,16 @@
   if ($2 == NULL) {
     PyErr_SetString(PyExc_TypeError,"null reference"); SWIG_fail;
   }
-  $3 = PyInt_AsLong(nc);
+  $3 = PyLong_AsLong(nc);
 #ifdef PY_2
-  if (PyString_Check(buf))
+  if (PyUnicode_Check(buf))
 #else
   if (PyBytes_Check(buf))
 #endif
   {
     Py_ssize_t len = (*$2)[0] * (*$2)[1] * $3;
 #ifdef PY_2
-    PyString_AsStringAndSize(buf, (char **)&image, &len);
+    PyUnicode_AsUTF8AndSize(buf, (char **)&image, &len);
 #else
     PyBytes_AsStringAndSize(buf, (char **)&image, &len);
 #endif
@@ -37,11 +37,11 @@
   if ($2 == NULL) {
     PyErr_SetString(PyExc_TypeError,"null reference"); SWIG_fail;
   }
-  $3 = PyInt_AsLong(nc);
-  if (PyString_Check(buf)) {
+  $3 = PyLong_AsLong(nc);
+  if (PyUnicode_Check(buf)) {
     Py_ssize_t len = (*$2)[0] * (*$2)[1] * (*$2)[2] * $3;
 #ifdef PY_2
-    PyString_AsStringAndSize(buf, (char **)&image, &len);
+    PyUnicode_AsUTF8AndSize(buf, (char **)&image, &len);
 #else
     PyBytes_AsStringAndSize(buf, (char **)&image, &len);
 #endif
@@ -61,16 +61,16 @@
   if ($1 == NULL) {
     PyErr_SetString(PyExc_TypeError,"null reference"); SWIG_fail;
   }
-  $2 = PyInt_AsLong(nc);
+  $2 = PyLong_AsLong(nc);
 #ifdef PY_2
-  if (PyString_Check(buf))
+  if (PyUnicode_Check(buf))
 #else
   if (PyBytes_Check(buf))
 #endif
   {
     Py_ssize_t len = (*$1)[0] * (*$1)[1] * $2;
 #ifdef PY_2
-    PyString_AsStringAndSize(buf, (char **)&image, &len);
+    PyUnicode_AsUTF8AndSize(buf, (char **)&image, &len);
 #else
     PyBytes_AsStringAndSize(buf, (char **)&image, &len);
 #endif
@@ -90,16 +90,16 @@
   if ($1 == NULL) {
     PyErr_SetString(PyExc_TypeError,"null reference"); SWIG_fail;
   }
-  $2 = PyInt_AsLong(nc);
+  $2 = PyLong_AsLong(nc);
 #ifdef PY_2
-  if (PyString_Check(buf))
+  if (PyUnicode_Check(buf))
 #else
   if (PyBytes_Check(buf))
 #endif
   {
     Py_ssize_t len = (*$1)[0] * (*$1)[1] * ((*$1)[2] ? (*$1)[2] : 1) * $2;
 #ifdef PY_2
-    PyString_AsStringAndSize(buf, (char **)&image, &len);
+    PyUnicode_AsUTF8AndSize(buf, (char **)&image, &len);
 #else
     PyBytes_AsStringAndSize(buf, (char **)&image, &len);
 #endif

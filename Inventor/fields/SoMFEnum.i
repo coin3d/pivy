@@ -6,7 +6,7 @@ convert_SoMFEnum_array(PyObject * input, int len, int * temp)
   for (i=0; i<len; i++) {
     PyObject * oi = PySequence_GetItem(input,i);
     if (PyNumber_Check(oi)) {
-      temp[i] = (int) PyInt_AsLong(oi);
+      temp[i] = (int) PyLong_AsLong(oi);
     } else {
       PyErr_SetString(PyExc_ValueError,"Sequence elements must be numbers");
       free(temp);       
@@ -43,7 +43,7 @@ convert_SoMFEnum_array(PyObject * input, int len, int * temp)
   $result = PyList_New(*$1);
   if (result) {
     for (int i = 0; i < *$1; i++){
-      PyList_SetItem($result, i, PyInt_FromLong((long)result[i]));
+      PyList_SetItem($result, i, PyLong_FromLong((long)result[i]));
     }
   }
 }

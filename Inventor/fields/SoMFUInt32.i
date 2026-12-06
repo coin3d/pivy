@@ -6,7 +6,7 @@ convert_SoMFUInt32_array(PyObject * input, int len, uint32_t * temp)
   for (i=0; i<len; i++) {
     PyObject * oi = PySequence_GetItem(input, i);
     if (PyNumber_Check(oi)) {
-      temp[i] = (uint32_t) PyInt_AsLong(oi);
+      temp[i] = (uint32_t) PyLong_AsLong(oi);
     } else {
       PyErr_SetString(PyExc_ValueError, "Sequence elements must be numbers");
       free(temp);       
@@ -44,7 +44,7 @@ convert_SoMFUInt32_array(PyObject * input, int len, uint32_t * temp)
   $result = PyList_New(*$1);
   if (result) {
     for (int i = 0; i < *$1; i++) {
-      PyList_SetItem($result, i, PyInt_FromLong((long)result[i]));
+      PyList_SetItem($result, i, PyLong_FromLong((long)result[i]));
     }
   }
 }

@@ -9,15 +9,15 @@ SoVolumeRenderAbortPythonCB(int totalslices, int thisslice, void * userdata)
   /* the first item in the userdata sequence is the python callback
    * function; the second is the supplied userdata python object */
   func = PyTuple_GetItem((PyObject *)userdata, 0);
-  arglist = Py_BuildValue("iiO", PyInt_FromLong(totalslices),
-                          PyInt_FromLong(thisslice),
+  arglist = Py_BuildValue("iiO", PyLong_FromLong(totalslices),
+                          PyLong_FromLong(thisslice),
                           PyTuple_GetItem((PyObject *)userdata, 1));
 
   if ((result = PyObject_CallObject(func, arglist)) == NULL) {
     PyErr_Print();
   }
 
-  res = (SoVolumeRender::AbortCode)PyInt_AsLong(result);
+  res = (SoVolumeRender::AbortCode)PyLong_AsLong(result);
 
   Py_DECREF(arglist);
   Py_XDECREF(result);

@@ -288,7 +288,7 @@ autocast_event(SoEvent * event)
   void *ptr = NULL;
   $1 = 1;
 #ifdef PY_2
-  if (!PyString_Check($input) && 
+  if (!PyUnicode_Check($input) && 
      (SWIG_ConvertPtr($input, (void**)(&ptr), SWIGTYPE_p_SbName, 0) == -1)) 
 #else
   if (!PyBytes_Check($input) && 
@@ -302,9 +302,9 @@ autocast_event(SoEvent * event)
 
 %typemap(in) SbName & {
 #ifdef PY_2
-  if (PyString_Check($input))
+  if (PyUnicode_Check($input))
   {
-    $1 = new SbName(PyString_AsString($input));
+    $1 = new SbName(PyUnicode_AsUTF8($input));
   }
 #else
   if (PyBytes_Check($input))
@@ -335,7 +335,7 @@ autocast_event(SoEvent * event)
   void *ptr = NULL;
   $1 = 1;
 #ifdef PY_2
-  if (!PyString_Check($input) && 
+  if (!PyUnicode_Check($input) && 
       !PyUnicode_Check($input) && 
      (SWIG_ConvertPtr($input, (void**)(&ptr), SWIGTYPE_p_SbName, 0) == -1))
 #else       
@@ -351,8 +351,8 @@ autocast_event(SoEvent * event)
 
 %typemap(in) SbName {
 #ifdef PY_2
-  if (PyString_Check($input)){
-    $1 = SbName(PyString_AsString($input));
+  if (PyUnicode_Check($input)){
+    $1 = SbName(PyUnicode_AsUTF8($input));
   }
 #else
   if (PyBytes_Check($input)){
@@ -377,7 +377,7 @@ autocast_event(SoEvent * event)
   void *ptr = NULL;
   $1 = 1;
 #ifdef PY_2
-  if (!PyString_Check($input) && 
+  if (!PyUnicode_Check($input) && 
      (SWIG_ConvertPtr($input, (void**)(&ptr), SWIGTYPE_p_SbString, 0) == -1)) 
 #else
   if (!PyBytes_Check($input) &&
@@ -391,9 +391,9 @@ autocast_event(SoEvent * event)
 
 %typemap(in) SbString & {
 #ifdef PY_2
-  if (PyString_Check($input))  
+  if (PyUnicode_Check($input))  
   {
-    $1 = new SbString(PyString_AsString($input));
+    $1 = new SbString(PyUnicode_AsUTF8($input));
   }
 #else
   if (PyBytes_Check($input))  

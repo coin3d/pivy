@@ -6,7 +6,7 @@ convert_SoMFShort_array(PyObject * input, int len, short * temp)
   for (i=0; i<len; i++) {
     PyObject * oi = PySequence_GetItem(input, i);
     if (PyNumber_Check(oi)) {
-      temp[i] = (short) PyInt_AsLong(oi);
+      temp[i] = (short) PyLong_AsLong(oi);
     } else {
       PyErr_SetString(PyExc_ValueError,"Sequence elements must be numbers");
       free(temp);       
@@ -52,7 +52,7 @@ def setValues(*args):
   $result = PyList_New(*$1);
   if (result) {
     for (int i = 0; i < *$1; i++) {
-      PyList_SetItem($result, i, PyInt_FromLong((long)result[i]));
+      PyList_SetItem($result, i, PyLong_FromLong((long)result[i]));
     }
   }
 }

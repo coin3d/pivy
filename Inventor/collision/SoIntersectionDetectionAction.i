@@ -18,7 +18,7 @@ SoIntersectionVisitationPythonCB(void * closure,
     PyErr_Print();
   }
   else {
-    iresult = PyInt_AsLong(result);
+    iresult = PyLong_AsLong(result);
   }
   
   Py_DECREF(arglist);
@@ -49,7 +49,7 @@ SoIntersectionFilterPythonCB(void * closure,
     PyErr_Print();
   }
   else {
-    iresult = PyInt_AsLong(result);
+    iresult = PyLong_AsLong(result);
   }
   
   Py_DECREF(arglist);
@@ -81,7 +81,7 @@ SoIntersectionPythonCB(void * closure,
     PyErr_Print();
   }
   else {
-    iresult = PyInt_AsLong(result);
+    iresult = PyLong_AsLong(result);
   }
   
   Py_DECREF(arglist);

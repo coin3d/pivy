@@ -34,7 +34,7 @@ SoGLRenderAbortPythonCB(void * userdata)
     PyErr_Print();
   }
 
-  res = (SoGLRenderAction::AbortCode)PyInt_AsLong(result);
+  res = (SoGLRenderAction::AbortCode)PyLong_AsLong(result);
 
   Py_DECREF(arglist);
   Py_XDECREF(result);

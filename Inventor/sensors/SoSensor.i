@@ -12,7 +12,7 @@ SoSensorPythonCB(void * data, SoSensor * sensor)
    * function; the second item is the supplied data python object; the
    * third item contains the sensor type that we should create */
 #ifdef PY_2
-    sensor_cast_name = PyString_AsString(PyTuple_GetItem((PyObject *)data, 2));
+    sensor_cast_name = PyUnicode_AsUTF8(PyTuple_GetItem((PyObject *)data, 2));
 #else
     PyObject* item = PyTuple_GetItem((PyObject *)data, 2);
     if (PyUnicode_Check(item)){

@@ -19,7 +19,7 @@ SoCallbackActionPythonCB(void * userdata,
     PyErr_Print();
   }
   else {
-    iresult = PyInt_AsLong(result);
+    iresult = PyLong_AsLong(result);
   }
   
   Py_DECREF(arglist);

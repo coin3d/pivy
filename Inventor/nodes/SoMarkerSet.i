@@ -7,9 +7,9 @@
         short BYTEWIDTH = (WIDTH + 7) / 2;
         const char* coin_marker;
 #ifdef PY_2
-        if (PyString_Check(string))
+        if (PyUnicode_Check(string))
         {
-            coin_marker = PyString_AsString(string);
+            coin_marker = PyUnicode_AsUTF8(string);
         }
 #else
         if (PyUnicode_Check(string))

@@ -6,9 +6,9 @@ convert_SbVec3s_array(PyObject * input, short temp[3])
       PyNumber_Check(PySequence_GetItem(input, 0)) && 
       PyNumber_Check(PySequence_GetItem(input, 1)) &&
       PyNumber_Check(PySequence_GetItem(input, 2))) {
-    temp[0] = PyInt_AsLong(PySequence_GetItem(input, 0));
-    temp[1] = PyInt_AsLong(PySequence_GetItem(input, 1));
-    temp[2] = PyInt_AsLong(PySequence_GetItem(input, 2));
+    temp[0] = PyLong_AsLong(PySequence_GetItem(input, 0));
+    temp[1] = PyLong_AsLong(PySequence_GetItem(input, 1));
+    temp[2] = PyLong_AsLong(PySequence_GetItem(input, 2));
   } else {
     PyErr_SetString(PyExc_TypeError, "expected a sequence with 3 shorts");
     PyErr_Print();

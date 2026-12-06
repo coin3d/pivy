@@ -1,10 +1,10 @@
 %typemap(in) (const void * bufpointer, size_t bufsize) {
 
 #ifdef PY_2
-  if (PyString_Check($input))
+  if (PyUnicode_Check($input))
     {
-      $1 = (void *) PyString_AsString($input);
-      $2 = PyString_Size($input);
+      $1 = (void *) PyUnicode_AsUTF8($input);
+      $2 = PyUnicode_GetSize($input);
     }
 #else
   if (PyUnicode_Check($input))

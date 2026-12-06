@@ -9,7 +9,7 @@
      */
 
 #ifdef PY_2
-    if (!strcmp(PyString_AsString(result), ""))
+    if (!strcmp(PyUnicode_AsUTF8(result), ""))
 #else
     if (!strcmp(PyUnicode_AsUTF8(result), ""))
 #endif

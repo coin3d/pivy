@@ -36,7 +36,7 @@ if (SoQt_FOUND)
     endif (PIVY_USE_QT6)
 endif()
 
-find_package(Python REQUIRED COMPONENTS Interpreter Development)
+find_package(Python REQUIRED COMPONENTS Interpreter Development.Module)
 
 if (NOT PIVY_Python_SITEARCH)
     SET(PIVY_Python_SITEARCH ${Python_SITEARCH})

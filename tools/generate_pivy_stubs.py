@@ -1692,13 +1692,12 @@ def write_private_extension_stub(path):
         stub_file.write(PRIVATE_EXTENSION_STUB)
 
 
-def run_stubgen(stubgen, module, output_dir, env):
+def run_stubgen(stubgen, module, output_dir, env, dll_dirs=()):
     target = stub_path(output_dir, module)
     if os.path.exists(target):
         os.remove(target)
 
-    command = [
-        stubgen,
+    stubgen_args = [
         "--ignore-errors",
         "--include-docstrings",
         "--inspect-mode",
@@ -1707,6 +1706,22 @@ def run_stubgen(stubgen, module, output_dir, env):
         "-o",
         output_dir,
     ]
+    if sys.platform == "win32" and dll_dirs:
+        runner = (
+            "import os, sys\n"
+            "sep = sys.argv.index('--')\n"
+            "_dll_handles = [\n"
+            "    os.add_dll_directory(d)\n"
+            "    for d in sys.argv[1:sep]\n"
+            "    if os.path.isdir(d)\n"
+            "]\n"
+            "from mypy.stubgen import main\n"
+            "sys.exit(main(sys.argv[sep + 1:]))\n"
+        )
+        command = [sys.executable, "-c", runner, *dll_dirs, "--", *stubgen_args]
+    else:
+        command = [stubgen, *stubgen_args]
+
     result = subprocess.run(command, cwd=output_dir, env=env)
     if result.returncode != 0:
         print("warning: failed to generate stub for %s" % module, file=sys.stderr)
@@ -1731,12 +1746,22 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--stamp", required=True)
     parser.add_argument("--module", action="append", required=True)
+    parser.add_argument("--dll-dir", action="append", default=[])
     args = parser.parse_args()
 
     stubgen = args.stubgen or shutil.which("stubgen")
     output_dir = os.path.abspath(args.output)
     stamp = os.path.abspath(args.stamp)
     package_dir = os.path.join(output_dir, "pivy")
+
+    dll_dirs = []
+    seen_dll_dirs = set()
+    for dll_dir in args.dll_dir:
+        abs_dir = os.path.abspath(dll_dir)
+        key = os.path.normcase(abs_dir)
+        if key not in seen_dll_dirs and os.path.isdir(abs_dir):
+            seen_dll_dirs.add(key)
+            dll_dirs.append(abs_dir)
 
     env = os.environ.copy()
     pythonpath = env.get("PYTHONPATH")
@@ -1746,11 +1771,11 @@ def main():
     env["PYTHONDONTWRITEBYTECODE"] = "1"
 
     generated = []
-    if not stubgen:
+    if not stubgen and not (sys.platform == "win32" and dll_dirs):
         print("warning: stubgen was not found", file=sys.stderr)
     else:
         for module in args.module:
-            if run_stubgen(stubgen, module, output_dir, env):
+            if run_stubgen(stubgen, module, output_dir, env, dll_dirs=dll_dirs):
                 generated.append(module)
 
     py_typed = os.path.join(package_dir, "py.typed")

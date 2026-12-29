@@ -251,6 +251,27 @@ if(PIVY_GENERATE_PYI)
             )
         endif()
 
+        set(PIVY_STUBGEN_DLL_ARGS)
+        if(WIN32)
+            list(APPEND PIVY_STUBGEN_DLL_ARGS
+                --dll-dir $<TARGET_FILE_DIR:Coin::Coin>
+            )
+            if(SoQt_FOUND)
+                list(APPEND PIVY_STUBGEN_DLL_ARGS
+                    --dll-dir $<TARGET_FILE_DIR:SoQt::SoQt>
+                )
+                if(PIVY_USE_QT6)
+                    list(APPEND PIVY_STUBGEN_DLL_ARGS
+                        --dll-dir $<TARGET_FILE_DIR:Qt6::Core>
+                    )
+                else()
+                    list(APPEND PIVY_STUBGEN_DLL_ARGS
+                        --dll-dir $<TARGET_FILE_DIR:Qt5::Core>
+                    )
+                endif()
+            endif()
+        endif()
+
         add_custom_command(
             OUTPUT ${CMAKE_BINARY_DIR}/pivy/.pyi-stamp
             BYPRODUCTS ${PIVY_STUB_OUTPUTS}
@@ -260,6 +281,7 @@ if(PIVY_GENERATE_PYI)
                 --stubgen ${PIVY_STUBGEN_EXECUTABLE}
                 --output ${CMAKE_BINARY_DIR}
                 --stamp ${CMAKE_BINARY_DIR}/pivy/.pyi-stamp
+                ${PIVY_STUBGEN_DLL_ARGS}
                 ${PIVY_STUBGEN_ARGS}
             ${PIVY_STUB_CLEANUP_COMMANDS}
             DEPENDS ${CMAKE_SOURCE_DIR}/tools/generate_pivy_stubs.py

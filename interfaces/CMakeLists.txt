@@ -3,32 +3,39 @@ function(set_swig_properties NAME)
     set_property(SOURCE ${NAME} PROPERTY SWIG_FLAGS "-includeall")
     set_property(SOURCE ${NAME} APPEND PROPERTY SWIG_FLAGS "-py3")
     set_property(SOURCE ${NAME} APPEND PROPERTY SWIG_FLAGS "-D__PIVY__")
+    if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.20)
+        set_property(SOURCE ${NAME} PROPERTY USE_SWIG_DEPENDENCIES TRUE)
+    endif()
     if(DISABLE_SWIG_WARNINGS)
         set_property(SOURCE ${NAME} APPEND PROPERTY SWIG_FLAGS
             "-w302,306,307,312,314,325,361,362,467,389,503,509,510")
     endif(DISABLE_SWIG_WARNINGS)
 endfunction()
 
-file(GLOB_RECURSE PIVY_COIN_PUBLIC_HEADERS CONFIGURE_DEPENDS
-    "${Coin_INCLUDE_DIR}/Inventor/*.h")
-set(PIVY_COIN_SWIG_DEPENDS
-    "${PROJECT_SOURCE_DIR}/interfaces/coin_header_includes.h"
-    ${PIVY_COIN_PUBLIC_HEADERS})
-if (Coin_GENERATED_INCLUDE_DIR)
-    file(GLOB_RECURSE PIVY_COIN_GENERATED_HEADERS CONFIGURE_DEPENDS
-        "${Coin_GENERATED_INCLUDE_DIR}/Inventor/*.h")
-    list(APPEND PIVY_COIN_SWIG_DEPENDS ${PIVY_COIN_GENERATED_HEADERS})
+if(CMAKE_VERSION VERSION_LESS 3.20)
+    file(GLOB_RECURSE PIVY_COIN_PUBLIC_HEADERS CONFIGURE_DEPENDS
+        "${Coin_INCLUDE_DIR}/Inventor/*.h")
+    set(PIVY_COIN_SWIG_DEPENDS
+        "${PROJECT_SOURCE_DIR}/interfaces/coin_header_includes.h"
+        ${PIVY_COIN_PUBLIC_HEADERS})
+    if (Coin_GENERATED_INCLUDE_DIR)
+        file(GLOB_RECURSE PIVY_COIN_GENERATED_HEADERS CONFIGURE_DEPENDS
+            "${Coin_GENERATED_INCLUDE_DIR}/Inventor/*.h")
+        list(APPEND PIVY_COIN_SWIG_DEPENDS ${PIVY_COIN_GENERATED_HEADERS})
+    endif()
+
+    # Track the %included .i typemaps so editing one re-runs SWIG.
+    file(GLOB_RECURSE PIVY_SWIG_INTERFACE_FILES CONFIGURE_DEPENDS
+        "${PROJECT_SOURCE_DIR}/interfaces/*.i"
+        "${PROJECT_SOURCE_DIR}/Inventor/*.i"
+        "${PROJECT_SOURCE_DIR}/VolumeViz/*.i")
+    list(APPEND PIVY_COIN_SWIG_DEPENDS ${PIVY_SWIG_INTERFACE_FILES})
 endif()
 
-# Track the %included .i typemaps so editing one re-runs SWIG.
-file(GLOB_RECURSE PIVY_SWIG_INTERFACE_FILES CONFIGURE_DEPENDS
-    "${PROJECT_SOURCE_DIR}/interfaces/*.i"
-    "${PROJECT_SOURCE_DIR}/Inventor/*.i"
-    "${PROJECT_SOURCE_DIR}/VolumeViz/*.i")
-list(APPEND PIVY_COIN_SWIG_DEPENDS ${PIVY_SWIG_INTERFACE_FILES})
-
 set_swig_properties(coin.i)
-set_property(SOURCE coin.i APPEND PROPERTY DEPENDS "${PIVY_COIN_SWIG_DEPENDS}")
+if(DEFINED PIVY_COIN_SWIG_DEPENDS)
+    set_property(SOURCE coin.i APPEND PROPERTY DEPENDS "${PIVY_COIN_SWIG_DEPENDS}")
+endif()
 
 # remember: the order of the includes is important!
 # swig needs the generated headers first (these headers are replacing the origin Inventor headers)
@@ -69,7 +76,9 @@ set_target_properties(coin PROPERTIES BUILD_RPATH "$ORIGIN" INSTALL_RPATH "$ORIG
 if (SoQt_FOUND)
 
     set_swig_properties(soqt.i)
-    set_property(SOURCE soqt.i APPEND PROPERTY DEPENDS "${PIVY_COIN_SWIG_DEPENDS}")
+    if(DEFINED PIVY_COIN_SWIG_DEPENDS)
+        set_property(SOURCE soqt.i APPEND PROPERTY DEPENDS "${PIVY_COIN_SWIG_DEPENDS}")
+    endif()
 
     # remember: the order of the includes is important!
     # swig needs the generated headers first (these headers are replacing the origin Inventor headers)
